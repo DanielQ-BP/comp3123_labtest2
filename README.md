@@ -1,70 +1,80 @@
-# Getting Started with Create React App
+# 101384549_comp3123_labtest2 — Weather App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This repository contains the Weather App built for COMP3123 Lab Test 2. The app shows current weather for a searched city using the OpenWeatherMap Current Weather API (with a local mock fallback).
 
-## Available Scripts
+## What this submission includes
 
-In the project directory, you can run:
+- React app source in `src/`
+- Public assets in `public/` (includes `weather_api_output.json` mock)
+- `README_WEATHER.md` — detailed project documentation
+- `.env.example` — sample environment file for the API key
+- `SUBMISSION.docx` — screenshots + GitHub link (add this before zipping)
 
-### `npm start`
+## Lab requirements covered
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Use a public weather API (OpenWeatherMap) to show current weather
+- Demonstrates React concepts: `useState`, `useEffect`, props, and component composition
+- Search by city, display temperature, condition, icon, and additional metrics
+- Responsive UI and simple theming
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## API used
 
-### `npm test`
+Primary: OpenWeatherMap Current Weather API
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Endpoint used:
+```
+https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric
+```
 
-### `npm run build`
+If you do not provide an API key the app falls back to `public/weather_api_output.json` (mock data). Add a real key in a `.env` file as described below to enable live data.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Setup (run locally)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Clone the repo and change to the project folder (the folder that contains `package.json`):
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```powershell
+git clone <your-repo-url>
+cd 101384549_comp3123_labtest2
+```
 
-### `npm run eject`
+2. Install dependencies:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```powershell
+npm install
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+3. (Optional) Add your OpenWeatherMap API key:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- Create a `.env` file in the project root (do NOT commit this file):
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+REACT_APP_WEATHER_API_KEY=your_api_key_here
+```
 
-## Learn More
+4. Start the app:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```powershell
+npm start
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+If port 3000 is busy the dev server will prompt to use another port (e.g., 3001). Open the URL printed in the terminal.
 
-### Code Splitting
+## How to use
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+1. Open the app in your browser (shown in terminal after `npm start`).
+2. Type a city name into the search bar and press Enter or click Search.
+3. The app will show current weather (temperature, description, icon) and additional metrics.
+4. Toggle theme from the top-right button.
 
-### Analyzing the Bundle Size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Troubleshooting
 
-### Making a Progressive Web App
+- If the UI shows unexpectedly large temperatures, the fallback mock uses Kelvin — the app converts mock Kelvin values to Celsius automatically.
+- If the search doesn't update when using mock data, the app will still update the displayed city name to the searched term but metric values are from the mock file.
+- To use live search results, add a valid OpenWeatherMap API key to `.env` and restart the dev server.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Contact / Author
 
-### Advanced Configuration
+Student ID: 101384549
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Repository: add your GitHub URL here before submission
