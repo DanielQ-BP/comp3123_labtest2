@@ -14,13 +14,11 @@ function App() {
 
   const API_KEY = process.env.REACT_APP_WEATHER_API_KEY;
 
-  // Fetch weather data from OpenWeatherMap API
   const fetchWeather = async (city) => {
     setLoading(true);
     setError(null);
 
     try {
-      // First, try to fetch from the public API if key is available
       if (API_KEY) {
         const response = await fetch(
           `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`
@@ -38,17 +36,14 @@ function App() {
 
         const data = await response.json();
         setWeatherData(data);
-        // Update theme based on time of day
         updateTheme(data.sys.sunset);
       } else {
-        // Fallback to mock data from public JSON
         const response = await fetch("/weather_api_output.json");
         if (!response.ok) {
           throw new Error("Unable to load weather data.");
         }
         const data = await response.json();
 
-        // The mock file contains temperatures in Kelvin. Convert to Celsius.
         const kelvinToCelsius = (k) => Math.round((k - 273.15) * 10) / 10;
 
         if (data && data.main) {
@@ -61,7 +56,6 @@ function App() {
           };
         }
 
-        // Make fallback respect the searched city so the search feels responsive
         if (city) {
           data.name = city;
         }
@@ -76,7 +70,6 @@ function App() {
     }
   };
 
-  // Update theme based on sunset time
   const updateTheme = (sunsetTimestamp) => {
     const now = Date.now() / 1000;
     if (now > sunsetTimestamp) {
@@ -86,8 +79,7 @@ function App() {
     }
   };
 
-  // Fetch weather on component mount
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     fetchWeather(searchCity);
   }, []);
